@@ -1,0 +1,29 @@
+services:
+  web:    # Platzhalter, bis B das Next.js-Gerüst hat
+    image: hashicorp/http-echo
+    command: ["-listen=:3000", "-text=web placeholder"]
+    networks:
+      - transcendence
+
+  game:   # Platzhalter, bis A den Game-Server hat
+    image: hashicorp/http-echo
+    command: ["-listen=:4000", "-text=game placeholder"]
+    networks:
+      - transcendence
+
+  nginx:
+    build: nginx
+    image: nginx
+    container_name: nginx
+    ports:
+      - "8443:443"
+    networks:
+      - transcendence
+    depends_on:
+      - web
+      - game
+    restart: always
+
+networks:
+  transcendence:
+    driver: bridge
