@@ -10,11 +10,20 @@ services:
     command: ["-listen=:4000", "-text=game placeholder"]
     networks:
       - transcendence
+      
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - transcendence
 
   nginx:
     build: nginx
-    image: nginx
-    container_name: nginx
     ports:
       - "8443:443"
     networks:
@@ -27,3 +36,6 @@ services:
 networks:
   transcendence:
     driver: bridge
+    
+volumes:
+  db-data:
