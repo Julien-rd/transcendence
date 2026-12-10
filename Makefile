@@ -6,12 +6,14 @@ all:
 down:
 	$(COMPOSE) down
 
-clean: down
-	docker system prune -af
+logs:
+	$(COMPOSE) logs -f
+
+clean:
+	$(COMPOSE) down --rmi local
 
 fclean:
-	$(COMPOSE) down -v
-	docker system prune -af
+	$(COMPOSE) down --rmi all -v --remove-orphans
 
 re: fclean all
 
