@@ -1,0 +1,18 @@
+{
+  "name": "@bomberman/game-core",
+  "version": "1.0.0",
+  "description": "Nachschlage-Datei: Was passiert in diesem Paket?",
+  "main": "src/index.ts",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "types": "src/index.ts",
+  "private": true
+}

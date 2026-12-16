@@ -1,7 +1,8 @@
 services:
-  web:    # Platzhalter, bis B das Next.js-Gerüst hat
-    image: hashicorp/http-echo
-    command: ["-listen=:3000", "-text=web placeholder"]
+  web:
+    build:
+      context: .                       # vom Projekt-Root aus bauen
+      dockerfile: apps/web/Dockerfile
     networks:
       - transcendence
 
@@ -10,7 +11,11 @@ services:
     command: ["-listen=:4000", "-text=game placeholder"]
     networks:
       - transcendence
-      
+    # Später ersetzen durch:
+    # build:
+    #   context: .
+    #   dockerfile: apps/server/Dockerfile
+
   db:
     image: postgres:17-alpine
     environment:
@@ -36,6 +41,6 @@ services:
 networks:
   transcendence:
     driver: bridge
-    
+
 volumes:
   db-data:
