@@ -12,5 +12,6 @@
 	"maxMovementSpeed": 4,
 
 	"unitsPerTile": 16,
-	"itemDropRate": 0.25
+	"itemDropRate": 0.25,
+	"crateFillRate": 0.8
 }

@@ -1,0 +1,19 @@
+{
+	"bombUp": {
+
+		"stat": "bombCapacity",
+		"amount": 1
+	},
+
+	"fireUp": {
+
+		"stat": "blastRange",
+		"amount": 1
+	},
+
+	"speedUp": {
+
+		"stat": "movementSpeed",
+		"amount": 1
+	}
+}

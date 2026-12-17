@@ -1,5 +1,5 @@
 
-export type Tile = "floor" | "wall" | "box";
+export type Tile = "floor" | "wall" | "crate";
 
 export interface Bomb {
 
@@ -44,13 +44,13 @@ export interface Player {
 	userId: 	number;	// User ID in der Datenbank (unique)
 	name: 		string;	// Anzeigename
 
-	maxBombs: 	number;	// Startwert und Maximum aus rules.json, +1 durch Bomb Up
-	blastRange: number; // Startwert und Maximum aus rules.json, +1 durch Fire Up
-	speed: 		number;	// Einheiten pro Tick, ganze Zahl. Erhöht durch Rollschuhe (Speed Up).
+	bombCapacity: 	number;	// Startwert und Maximum aus rules.json, +1 durch Bomb Up
+	blastRange: 	number; // Startwert und Maximum aus rules.json, +1 durch Fire Up
+	movementSpeed: 	number;	// Einheiten pro Tick, Kommazahl. Erhöht durch Rollschuhe (Speed Up).
 
-	bombsPlaced:number;	// Wie viele Bomben gerade auf dem Feld liegen.
+	bombsPlaced:	number;	// Wie viele Bomben gerade auf dem Feld liegen.
 						// +1 beim Legen, -1 beim Explodieren (auch bei Kettenreaktion!)
-						// Legen nur erlaubt, wenn bombsPlaced < maxBombs
+						// Legen nur erlaubt, wenn bombsPlaced < bombCapacity
 
 	bombKick: 	boolean;
 	powerGlove: boolean;
@@ -75,6 +75,8 @@ export interface GameState {
 	bombs:		Bomb[];
 	fires:		Fire[];
 	items:		Item[];		// nur sichtbare, noch nicht eingesammelte
+
+	//mapSeed
 
 	status:		"running" | "finished";	// bei "finished" ändert tick() nichts mehr
 	winnerSlot:	number | null;			// null = noch kein Sieger oder Unentschieden
