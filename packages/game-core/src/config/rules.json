@@ -1,0 +1,16 @@
+{
+	"ticksPerSecond": 30,
+	"ticksTillExplosion": 90,
+	"fireDurationTicks": 15,
+	"roundDurationTicks": 5400,
+
+	"startBombs": 1,
+	"maxBombs": 6,
+	"startBlastRange": 2,
+	"maxBlastRange": 12,
+	"startMovementSpeed": 2,
+	"maxMovementSpeed": 4,
+
+	"unitsPerTile": 16,
+	"itemDropRate": 0.25
+}
