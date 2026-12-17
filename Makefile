@@ -1,7 +1,14 @@
-COMPOSE  = docker compose -f docker-compose.yml
+COMPOSE     = docker compose -f docker-compose.yml
+COMPOSE_DEV = docker compose -f docker-compose.dev.yml
 
 all:
 	$(COMPOSE) up -d --build
+
+web:
+	$(COMPOSE_DEV) up web
+
+game:
+	$(COMPOSE_DEV) up game
 
 down:
 	$(COMPOSE) down
@@ -17,4 +24,4 @@ fclean:
 
 re: fclean all
 
-.PHONY: all down clean fclean re
+.PHONY: all web game down clean fclean re
