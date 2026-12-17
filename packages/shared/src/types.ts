@@ -18,11 +18,11 @@ export interface Fire {
 
 }
 
-export type PowerUpType = "bombUp" | "fireUp" | "speedUp" | "bombKick" | "powerGlove";
+export type ItemType = "bombUp" | "fireUp" | "speedUp" | "bombKick" | "powerGlove";
 
-export interface PowerUp {
+export interface Item {
 
-	type:		PowerUpType;
+	type:		ItemType;
 	pos:		Position;	// Position in FELDNUMMERN (wie Fire.pos)
 
 }
@@ -74,7 +74,7 @@ export interface GameState {
 	players:	Player[];
 	bombs:		Bomb[];
 	fires:		Fire[];
-	powerUps:	PowerUp[];	// nur sichtbare, noch nicht eingesammelte
+	items:		Item[];		// nur sichtbare, noch nicht eingesammelte
 
 	status:		"running" | "finished";	// bei "finished" ändert tick() nichts mehr
 	winnerSlot:	number | null;			// null = noch kein Sieger oder Unentschieden
