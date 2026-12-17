@@ -1,0 +1,18 @@
+{
+	"floor": {
+		"walkable": true,
+		"destroyable": false,
+		"blocksFire": false
+	},
+	"wall": {
+		"walkable": false,
+		"destroyable": false,
+		"blocksFire": true
+
+	},
+	"crate": {
+		"walkable": false,
+		"destroyable": true,
+		"blocksFire": true
+	}
+}
