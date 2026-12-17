@@ -40,17 +40,17 @@ export interface Position {
 
 export interface Player {
 
-	slot: 		number;	// zb Player 1, fuer startpos im Match
-	userId: 	number;	// User ID in der Datenbank (unique)
-	name: 		string;	// Anzeigename
+	slot: 		number;		// zb Player 1, fuer startpos im Match
+	userId: 	number;		// User ID in der Datenbank (unique)
+	name: 		string;		// Anzeigename
 
 	bombCapacity: 	number;	// Startwert und Maximum aus rules.json, +1 durch Bomb Up
 	blastRange: 	number; // Startwert und Maximum aus rules.json, +1 durch Fire Up
 	movementSpeed: 	number;	// Einheiten pro Tick, Kommazahl. Erhöht durch Rollschuhe (Speed Up).
 
 	bombsPlaced:	number;	// Wie viele Bomben gerade auf dem Feld liegen.
-						// +1 beim Legen, -1 beim Explodieren (auch bei Kettenreaktion!)
-						// Legen nur erlaubt, wenn bombsPlaced < bombCapacity
+							// +1 beim Legen, -1 beim Explodieren (auch bei Kettenreaktion!)
+							// Legen nur erlaubt, wenn bombsPlaced < bombCapacity
 
 	bombKick: 	boolean;
 	powerGlove: boolean;
