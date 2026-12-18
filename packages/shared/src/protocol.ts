@@ -16,14 +16,14 @@ export interface BombCommand {
 
 export const EVENTS = {
 
-  // Browser → Server
+  // Browser to Server
   MOVE: "move",
   BOMB: "bomb",
   CHAT_SEND: "chat:send",
   LOBBY_SEARCH: "lobby:search",
   PING: "ping",
 
-  // Server → Browser
+  // Server to Browser
   STATE: "state",
   GAME_EVENT: "game:event",
   CHAT_MESSAGE: "chat:message",
